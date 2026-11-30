@@ -62,6 +62,7 @@ import {
   ProjectFile,
   LinkType, 
   ProjectCategory,
+  PortfolioProjectType,
   WireframeAsset,
   CustomBlock,
   BlockType,
@@ -1347,20 +1348,49 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigate }) => {
                     value={editingProject.industry}
                     onChange={(e) => setEditingProject({ ...editingProject, industry: e.target.value })}
                     className="w-full p-3 rounded-xl border border-[#DED8CC] text-sm focus:border-[#B08D57] outline-none"
-                    placeholder="e.g. PropTech & Real Estate"
+                    placeholder="e.g. Quick Commerce (India)"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#77736B] mb-1">
-                    Team & Stakeholders
+                    Team &amp; Stakeholders
                   </label>
                   <input
                     type="text"
                     value={editingProject.team || ''}
                     onChange={(e) => setEditingProject({ ...editingProject, team: e.target.value })}
                     className="w-full p-3 rounded-xl border border-[#DED8CC] text-sm focus:border-[#B08D57] outline-none"
-                    placeholder="e.g. 4 Engineers, 1 Product Designer, 2 Data Analysts"
+                    placeholder="e.g. Solo PM Assignment"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#77736B] mb-1">
+                    Portfolio Project Type
+                  </label>
+                  <select
+                    value={editingProject.projectType || 'Problem to Solution Design'}
+                    onChange={(e) => setEditingProject({ ...editingProject, projectType: e.target.value as PortfolioProjectType })}
+                    className="w-full p-3 rounded-xl border border-[#DED8CC] text-sm focus:border-[#B08D57] outline-none bg-white"
+                  >
+                    <option value="Category or Market Comparison">Category or Market Comparison</option>
+                    <option value="Product Analysis">Product Analysis</option>
+                    <option value="Product Improvement Case Study">Product Improvement Case Study</option>
+                    <option value="Problem to Solution Design">Problem to Solution Design</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#77736B] mb-1">
+                    Research &amp; Evidence Basis
+                  </label>
+                  <input
+                    type="text"
+                    value={editingProject.researchBasis || ''}
+                    onChange={(e) => setEditingProject({ ...editingProject, researchBasis: e.target.value })}
+                    className="w-full p-3 rounded-xl border border-[#DED8CC] text-sm focus:border-[#B08D57] outline-none"
+                    placeholder="e.g. Primary survey (n=40) + 8 interviews"
                   />
                 </div>
               </div>

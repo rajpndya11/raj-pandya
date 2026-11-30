@@ -155,19 +155,20 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, onNa
     );
   }
 
-  // Build dynamic candidate sections based on filled fields
+  // Build dynamic candidate sections aligned with the 9-part Case Study structure
   const rawSections: { id: string; title: string; content?: string }[] = [
-    { id: 'overview', title: 'Executive Overview', content: project.overview },
-    { id: 'problem', title: 'Problem Statement', content: project.problem },
-    { id: 'objectives', title: 'Objectives & Goals', content: project.objectives },
-    { id: 'targetAudience', title: 'Target Audience & Personas', content: project.targetAudience },
-    { id: 'painPoints', title: 'User Pain Points', content: project.painPoints },
-    { id: 'research', title: 'Research & User Discovery', content: project.userResearch },
-    { id: 'strategy', title: 'Product Strategy & Prioritization', content: project.strategy },
-    { id: 'solution', title: 'Solution Architecture', content: project.solution },
-    { id: 'experimentation', title: 'A/B Testing & Experiments', content: project.experimentation },
-    { id: 'outcome', title: 'Business Outcome & KPIs', content: project.outcome },
-    { id: 'learnings', title: 'Key Learnings & Takeaways', content: project.learnings },
+    { id: 'overview', title: 'TL;DR', content: project.overview },
+    { id: 'problem', title: 'Problem — Who Is Stuck & Why It Matters', content: project.problem },
+    { id: 'objectives', title: 'Objectives & Scope', content: project.objectives },
+    { id: 'targetAudience', title: 'Target Users & Personas', content: project.targetAudience },
+    { id: 'painPoints', title: 'Core Pain Points', content: project.painPoints },
+    { id: 'research', title: 'Users & Research (Evidence vs. Assumption)', content: project.userResearch },
+    { id: 'insights', title: 'Insights', content: project.insights },
+    { id: 'strategy', title: 'Options & Trade-offs', content: project.strategy },
+    { id: 'solution', title: 'Decision & Solution', content: project.solution },
+    { id: 'experimentation', title: 'Success Metrics & Risks', content: project.experimentation },
+    { id: 'outcome', title: 'Outcome & Launch Status', content: project.outcome },
+    { id: 'learnings', title: 'Learnings & What I Would Do Differently', content: project.learnings },
   ];
 
   const availableSections = rawSections.filter(s => !!s.content && s.content.trim().length > 0);
@@ -210,22 +211,34 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, onNa
         </button>
 
         {/* Case Study Editorial Header */}
-        <div className="max-w-4xl space-y-6 mb-12">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-[#171A18] text-[#F7F4ED]">
-              {project.category}
+        <div className="max-w-4xl space-y-5 mb-12">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#77736B]">
+            <span className="font-semibold tracking-wider uppercase text-[#B08D57]">
+              {project.projectType || project.category}
             </span>
-            <span className="px-3 py-1 rounded-full text-[11px] font-medium tracking-wide bg-[#EFE9DC] text-[#77736B] border border-[#DED8CC]">
-              {project.industry}
-            </span>
+            <span aria-hidden="true">·</span>
+            <span>{project.industry}</span>
+            {project.timeline && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{project.timeline}</span>
+              </>
+            )}
+            {!project.featured && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>More Work</span>
+              </>
+            )}
             {project.status === 'Draft' && (
-              <span className="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-amber-100 text-amber-800 border border-amber-300">
-                Draft Preview
-              </span>
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-semibold text-amber-800">Draft Preview</span>
+              </>
             )}
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#171A18] tracking-tight leading-[1.1] font-bold">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#171A18] tracking-tight leading-[1.1] font-bold [text-wrap:balance]">
             {project.title}
           </h1>
 
@@ -236,6 +249,13 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, onNa
           <p className="text-sm sm:text-base text-[#171A18] leading-relaxed max-w-3xl">
             {project.shortDescription}
           </p>
+
+          {project.researchBasis && (
+            <div className="p-3.5 rounded-xl bg-[#EFE9DC] border border-[#DED8CC] text-xs text-[#171A18]">
+              <span className="font-semibold uppercase tracking-wider text-[#B08D57] mr-2">Evidence Basis:</span>
+              <span>{project.researchBasis}</span>
+            </div>
+          )}
         </div>
 
         {/* Project Meta Details Strip */}
@@ -319,7 +339,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, onNa
           <BlurImage
             src={project.coverImage}
             alt={project.title}
-            aspectRatio="aspect-[21/9]"
+            aspectRatio="aspect-[16/9]"
             priority
           />
         </div>
@@ -473,7 +493,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ slug, onNa
                     onClick={() => setActiveSection(sec.id)}
                     className={`block py-1.5 px-3 rounded-lg text-xs font-medium transition-colors ${
                       activeSection === sec.id
-                        ? 'bg-[#EFE9DC] text-[#171A18] font-semibold border-l-2 border-[#B08D57]'
+                        ? 'bg-[#EFE9DC] text-[#171A18] font-semibold border border-[#B08D57]/50'
                         : 'text-[#77736B] hover:text-[#171A18]'
                     }`}
                   >

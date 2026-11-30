@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { ConnectModal } from './components/ConnectModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
 import { SkillsPage } from './pages/SkillsPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -178,6 +179,15 @@ export default function App() {
         <HomePage 
           onNavigate={navigate} 
           onOpenConnect={() => setIsConnectOpen(true)} 
+        />
+      );
+    }
+
+    if (currentPath === '/about') {
+      return (
+        <AboutPage
+          onNavigate={navigate}
+          onOpenConnect={() => setIsConnectOpen(true)}
         />
       );
     }

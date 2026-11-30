@@ -6,6 +6,12 @@ export type ProjectCategory =
   | 'CRM' 
   | 'Experimentation';
 
+export type PortfolioProjectType =
+  | 'Product Analysis'
+  | 'Category or Market Comparison'
+  | 'Product Improvement Case Study'
+  | 'Problem to Solution Design';
+
 export type LinkType = 
   | 'PPT' 
   | 'PDF' 
@@ -103,6 +109,8 @@ export interface Project {
   subtitle: string;
   shortDescription: string;
   category: ProjectCategory;
+  projectType?: PortfolioProjectType;
+  researchBasis?: string;
   tags: string[];
   role: string;
   timeline: string;
@@ -156,12 +164,14 @@ export interface ProfileContent {
   eyebrow: string;
   headline: string;
   bio: string;
+  proofPoints?: string[];
   photoUrl: string;
   photoTagline: string;
   quote?: string;
   quoteAuthor?: string;
   quoteAuthorRole?: string;
   resumeUrl?: string;
+  lastUpdatedLabel?: string;
   primaryCtaText?: string;
   primaryCtaLink?: string;
   secondaryCtaText?: string;

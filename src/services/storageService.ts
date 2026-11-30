@@ -13,6 +13,8 @@ const EXPERIENCE_KEY = 'rp_portfolio_experience';
 const EDUCATION_KEY = 'rp_portfolio_education';
 const SKILLS_KEY = 'rp_portfolio_skills';
 const MEDIA_KEY = 'rp_portfolio_media';
+const SCHEMA_VERSION_KEY = 'rp_portfolio_schema_version';
+const CURRENT_SCHEMA_VERSION = 'v7-project-banners-nov2026';
 const STORAGE_EVENT = 'rp_portfolio_storage_updated';
 
 // Cross-tab broadcast channel for instantaneous sync across all open tabs
@@ -70,6 +72,20 @@ class StorageService {
   private cloudLoaded: boolean = false;
   private cloudError: string | null = null;
   private isSyncing: boolean = false;
+
+  constructor() {
+    if (typeof window !== 'undefined') {
+      const currentVer = safeStorage.getItem(SCHEMA_VERSION_KEY);
+      if (currentVer !== CURRENT_SCHEMA_VERSION) {
+        safeStorage.removeItem(PROJECTS_KEY);
+        safeStorage.removeItem(PROFILE_KEY);
+        safeStorage.removeItem(EXPERIENCE_KEY);
+        safeStorage.removeItem(SKILLS_KEY);
+        safeStorage.removeItem(EDUCATION_KEY);
+        safeStorage.setItem(SCHEMA_VERSION_KEY, CURRENT_SCHEMA_VERSION);
+      }
+    }
+  }
 
   // Listen for storage updates across components, tabs, and focus changes
   onUpdate(callback: () => void): () => void {
@@ -236,10 +252,11 @@ class StorageService {
       const unsubExp = onSnapshot(collection(db, 'experiences'), (snap) => {
         const list: ExperienceItem[] = [];
         snap.forEach(d => list.push(d.data() as ExperienceItem));
-        this.memoryExperience = list;
-        safeStorage.setItem(EXPERIENCE_KEY, JSON.stringify(list));
+        const sorted = list.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || (a.id || '').localeCompare(b.id || ''));
+        this.memoryExperience = sorted;
+        safeStorage.setItem(EXPERIENCE_KEY, JSON.stringify(sorted));
         this.cloudLoaded = true;
-        console.log(`[Firestore] Listener updated: experiences (${list.length} items)`);
+        console.log(`[Firestore] Listener updated: experiences (${sorted.length} items)`);
         this.notify();
       }, (err) => {
         console.warn('[Firestore] Experiences listener error:', err);
@@ -250,10 +267,11 @@ class StorageService {
       const unsubSkills = onSnapshot(collection(db, 'skills'), (snap) => {
         const list: SkillCategory[] = [];
         snap.forEach(d => list.push(d.data() as SkillCategory));
-        this.memorySkills = list;
-        safeStorage.setItem(SKILLS_KEY, JSON.stringify(list));
+        const sorted = this.sortSkills(list);
+        this.memorySkills = sorted;
+        safeStorage.setItem(SKILLS_KEY, JSON.stringify(sorted));
         this.cloudLoaded = true;
-        console.log(`[Firestore] Listener updated: skills (${list.length} categories)`);
+        console.log(`[Firestore] Listener updated: skills (${sorted.length} categories)`);
         this.notify();
       }, (err) => {
         console.warn('[Firestore] Skills listener error:', err);
@@ -339,8 +357,9 @@ class StorageService {
             const list: ExperienceItem[] = [];
             expSnap.forEach(d => list.push(d.data() as ExperienceItem));
             if (list.length > 0) {
-              this.memoryExperience = list;
-              safeStorage.setItem(EXPERIENCE_KEY, JSON.stringify(list));
+              const sorted = list.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || (a.id || '').localeCompare(b.id || ''));
+              this.memoryExperience = sorted;
+              safeStorage.setItem(EXPERIENCE_KEY, JSON.stringify(sorted));
               hasLoadedAny = true;
             }
           }
@@ -363,8 +382,9 @@ class StorageService {
             const list: SkillCategory[] = [];
             skillsSnap.forEach(d => list.push(d.data() as SkillCategory));
             if (list.length > 0) {
-              this.memorySkills = list;
-              safeStorage.setItem(SKILLS_KEY, JSON.stringify(list));
+              const sorted = this.sortSkills(list);
+              this.memorySkills = sorted;
+              safeStorage.setItem(SKILLS_KEY, JSON.stringify(sorted));
               hasLoadedAny = true;
             }
           }
@@ -410,13 +430,15 @@ class StorageService {
             hasLoadedAny = true;
           }
           if (apiExperiences && apiExperiences.length > 0) {
-            this.memoryExperience = apiExperiences;
-            safeStorage.setItem(EXPERIENCE_KEY, JSON.stringify(apiExperiences));
+            const sorted = apiExperiences.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || (a.id || '').localeCompare(b.id || ''));
+            this.memoryExperience = sorted;
+            safeStorage.setItem(EXPERIENCE_KEY, JSON.stringify(sorted));
             hasLoadedAny = true;
           }
           if (apiSkills && apiSkills.length > 0) {
-            this.memorySkills = apiSkills;
-            safeStorage.setItem(SKILLS_KEY, JSON.stringify(apiSkills));
+            const sorted = this.sortSkills(apiSkills);
+            this.memorySkills = sorted;
+            safeStorage.setItem(SKILLS_KEY, JSON.stringify(sorted));
             hasLoadedAny = true;
           }
           if (apiEdu && apiEdu.length > 0) {
@@ -753,8 +775,11 @@ class StorageService {
   // EXPERIENCE OPERATIONS (FIRESTORE AUTHORITATIVE)
   // ========================================================
   getExperience(): ExperienceItem[] {
+    const sortExps = (arr: ExperienceItem[]) =>
+      [...arr].sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || (a.id || '').localeCompare(b.id || ''));
+
     if (this.memoryExperience && this.memoryExperience.length > 0) {
-      return this.memoryExperience;
+      return sortExps(this.memoryExperience);
     }
 
     try {
@@ -762,8 +787,9 @@ class StorageService {
       if (data) {
         const parsed = JSON.parse(data);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          this.memoryExperience = parsed;
-          return parsed;
+          const sorted = sortExps(parsed);
+          this.memoryExperience = sorted;
+          return sorted;
         }
       }
     } catch (e) {
@@ -774,10 +800,15 @@ class StorageService {
   }
 
   async saveExperience(items: ExperienceItem[]): Promise<void> {
+    const orderedItems = items.map((item, idx) => ({
+      ...item,
+      order: typeof item.order === 'number' ? item.order : idx
+    }));
+
     if (db) {
       try {
         await Promise.all(
-          items.map(item => setDoc(doc(db, 'experiences', item.id), this.cleanPayload(item), { merge: true }))
+          orderedItems.map(item => setDoc(doc(db, 'experiences', item.id), this.cleanPayload(item), { merge: true }))
         );
       } catch (err: any) {
         console.error('Firestore saveExperience error:', err);
@@ -786,11 +817,11 @@ class StorageService {
     }
 
     try {
-      await apiService.updateExperiences(items);
+      await apiService.updateExperiences(orderedItems);
     } catch {}
 
-    this.memoryExperience = items;
-    safeStorage.setItem(EXPERIENCE_KEY, JSON.stringify(items));
+    this.memoryExperience = orderedItems;
+    safeStorage.setItem(EXPERIENCE_KEY, JSON.stringify(orderedItems));
     this.notify();
   }
 
@@ -842,9 +873,18 @@ class StorageService {
   // ========================================================
   // SKILLS OPERATIONS (FIRESTORE AUTHORITATIVE)
   // ========================================================
+  private sortSkills(list: SkillCategory[]): SkillCategory[] {
+    const orderMap = new Map(SKILL_CATEGORIES.map((c, idx) => [c.id, idx]));
+    return [...list].sort((a, b) => {
+      const idxA = orderMap.has(a.id) ? (orderMap.get(a.id) as number) : 999;
+      const idxB = orderMap.has(b.id) ? (orderMap.get(b.id) as number) : 999;
+      return idxA - idxB || (a.name || '').localeCompare(b.name || '');
+    });
+  }
+
   getSkills(): SkillCategory[] {
     if (this.memorySkills && this.memorySkills.length > 0) {
-      return this.memorySkills;
+      return this.sortSkills(this.memorySkills);
     }
 
     try {
@@ -852,8 +892,9 @@ class StorageService {
       if (data) {
         const parsed = JSON.parse(data);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          this.memorySkills = parsed;
-          return parsed;
+          const sorted = this.sortSkills(parsed);
+          this.memorySkills = sorted;
+          return sorted;
         }
       }
     } catch (e) {

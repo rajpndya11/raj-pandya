@@ -4,45 +4,43 @@ export const INITIAL_EXPERIENCE: ExperienceItem[] = [
   {
     id: 'exp-1',
     company: 'Godrej Properties',
-    role: 'Digital Product Management Trainee',
+    role: 'Digital Product Management',
     period: 'Sep 2025 – Present',
     location: 'Mumbai, India',
     featured: true,
+    order: 0,
     impactMetrics: [
-      { value: '₹9K → ₹3K', label: 'Cost Per Lead (CPL)' },
-      { value: '-66%', label: 'CPL Reduction' },
-      { value: '8% → 24%', label: 'Lead-to-Visit Conversion' },
-      { value: '50+', label: 'Projects Scaled' }
+      { value: '+15%', label: 'Lead-to-Visit Lift' },
+      { value: '-12%', label: 'Site-Visit Drop-off' },
+      { value: '5+', label: 'Digital Initiatives' },
+      { value: '-30%', label: 'Reporting Time Cut' }
     ],
     responsibilities: [
-      'Owned the end-to-end digital acquisition and qualification funnel across 50+ tier-1 luxury real estate projects nationally.',
-      'Formulated data-driven acquisition strategies by developing rich buyer personas, user research, and on-site behavioral session analytics.',
-      'Diagnosed deep funnel bottlenecks from paid campaign landings to digital brochure downloads and site visit scheduling.',
-      'Engineered progressive qualification forms and interactive virtual floorplan selectors, dramatically increasing high-intent lead submissions.',
-      'Designed and executed multi-variant A/B landing page tests across copy, social proof, and mobile viewports.',
-      'Partnered closely with engineering, UX design, marketing, and sales CRM teams to streamline lead routing and response SLAs.',
-      'Conducted call-center audits and lead quality telemetry to eliminate false-positive submissions and boost verified buyer throughput.'
-    ],
-    caseStudySlug: 'godrej-funnel-optimization'
+      'Own the digital funnel for residential launches, from lead capture to site visit, cutting enquiry-to-site-visit drop-off by 12%.',
+      'Translate sales and customer feedback into briefs for 3+ vendor and agency teams, acting as product owner for web and campaign experiences.',
+      'Prioritise campaign and landing-page fixes with RICE, lifting lead-to-site-visit conversion by 15%.',
+      'Gather and document business requirements and user stories for 5+ digital initiatives, aligning sales, creative and vendor teams.',
+      'Define success metrics and a weekly reporting view, cutting manual reporting time by 30%.'
+    ]
   },
   {
     id: 'exp-2',
-    company: 'Moksh Consultants',
+    company: 'Moksh Consultants (Moksh Academy, Xera EdTech)',
     role: 'Growth Product & Strategy',
     period: 'Apr 2025 – Sep 2025',
     location: 'Mumbai, India',
     featured: false,
+    order: 1,
     impactMetrics: [
-      { value: '+42%', label: 'Ad-to-Lead Rate' },
-      { value: '₹18L+', label: 'Budget Optimized' }
+      { value: '+18%', label: 'Enrolment Conversion' },
+      { value: '-20%', label: 'Cost Per Lead' },
+      { value: '25+', label: 'Learner Interviews' }
     ],
     responsibilities: [
-      'Spearheaded user acquisition architecture across paid Google Search, Display, and Meta Ads channels for overseas education aspirants.',
-      'Built and instrumented dynamic modular landing pages with personalized country and curriculum calculators.',
-      'Executed systematic creative experimentation loops, validating 30+ value propositions and messaging hooks.',
-      'Optimized conversion rate (CRO) through heatmapping, scroll-depth tracking, and streamlined WhatsApp instant advisory triggers.'
-    ],
-    caseStudySlug: 'moksh-growth-funnel-strategy'
+      'Identified funnel drop-offs across two edtech brands and fixed landing pages, offers and onboarding, lifting enrolment conversion by 18%.',
+      'Interviewed 25+ prospective learners and turned their objections into messaging and positioning changes.',
+      'Built weekly Excel growth reporting on leads, cost per lead and conversion, reducing cost per lead by 20%.'
+    ]
   },
   {
     id: 'exp-3',
@@ -51,17 +49,18 @@ export const INITIAL_EXPERIENCE: ExperienceItem[] = [
     period: 'Jan 2025 – Mar 2025',
     location: 'Mumbai, India',
     featured: false,
+    order: 2,
     impactMetrics: [
-      { value: '+18%', label: 'Repeat Purchase Rate' },
-      { value: '2.4x', label: 'Push CTR Lift' }
+      { value: '5+', label: 'CRM Touchpoints' },
+      { value: '+10%', label: 'Projected Repeat Lift' },
+      { value: '3', label: 'High-Value Segments' }
     ],
     responsibilities: [
-      'Mapped luxury customer lifecycle journeys across post-purchase onboarding, dormant re-engagement, and VIP tier loyalty.',
-      'Orchestrated personalized omni-channel campaigns across automated email sequences, rich push notifications, and WhatsApp updates.',
-      'Conducted RFM (Recency, Frequency, Monetary) cohort segmentation to identify high-LTV luxury fashion and watch buyers.',
-      'Analyzed customer churn patterns and optimized friction points in the return and authentication assurance flows.'
-    ],
-    caseStudySlug: 'tatacliq-luxury-crm-retention'
+      'Mapped 5+ CRM touchpoints that drive repeat purchase and retention in luxury e-commerce.',
+      'Segmented customers by value and behaviour and proposed retention journeys projected to lift repeat purchase rate by 10%.',
+      'Analysed purchase and browsing data to identify 3 high-value customer segments and the triggers that drive repeat orders.',
+      'Drafted A/B test plans for email and push journeys (timing, offers, messaging) with success metrics defined up front.'
+    ]
   },
   {
     id: 'exp-4',
@@ -70,16 +69,18 @@ export const INITIAL_EXPERIENCE: ExperienceItem[] = [
     period: 'Sep 2024 – Dec 2024',
     location: 'Mumbai, India',
     featured: false,
+    order: 3,
     impactMetrics: [
-      { value: '14+', label: 'PRDs & Teardowns' },
-      { value: '99.4%', label: 'Data Accuracy' }
+      { value: '15+', label: 'Use-Case Posts' },
+      { value: '+25%', label: 'Post Engagement Lift' },
+      { value: '4 / wk', label: 'Posting Consistency' }
     ],
     responsibilities: [
-      'Researched retention marketing workflows, customer data platform (CDP) schemas, and event ingestion bottlenecks.',
-      'Built product teardowns and competitive feature matrices comparing market leaders in customer engagement automation.',
-      'Collaborated on retention telemetry dashboards, monitoring cohort health, journey drop-offs, and webhook trigger reliability.'
-    ],
-    caseStudySlug: 'webengage-saas-workflow-telemetry'
+      'Translated product features into 15+ use-case posts for B2B marketers with the product marketing team.',
+      'Tracked engagement metrics and iterated content formats, improving post engagement by 25%.',
+      'Analysed competitor social content and positioning to find gaps, shaping 3 new content series for product features.',
+      'Planned a monthly content calendar tied to product releases, raising posting consistency to 4 posts a week.'
+    ]
   },
   {
     id: 'exp-5',
@@ -88,16 +89,17 @@ export const INITIAL_EXPERIENCE: ExperienceItem[] = [
     period: 'Mar 2021 – Apr 2023',
     location: 'Mumbai, India',
     featured: false,
+    order: 4,
     impactMetrics: [
-      { value: '3.1x', label: 'Webinar Registrations' },
-      { value: '-35%', label: 'Drop-off at Checkout' }
+      { value: '+15%', label: 'Enrolment Conversion' },
+      { value: '200+', label: 'Learners Surveyed' },
+      { value: '-20%', label: 'Launch-to-Enrolment Time' }
     ],
     responsibilities: [
-      'Architected end-to-end enrollment funnels for financial market educational programs and live masterclasses.',
-      'Redesigned course discovery flows, curriculum previews, and checkout friction points with clear milestone progression.',
-      'Ran rapid weekly A/B testing on landing page headlines, pricing tier tables, and live trading demo clips.'
-    ],
-    caseStudySlug: 'mudrank-digital-growth-funnel'
+      'Managed course offerings and the enquiry-to-enrolment journey, improving enrolment conversion by 15%.',
+      'Gathered feedback from 200+ learners and turned it into course content and onboarding updates.',
+      'Coordinated trainers and marketing on launches, cutting launch-to-enrolment time by 20%.'
+    ]
   }
 ];
 

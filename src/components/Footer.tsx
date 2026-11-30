@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <BrandLogo size="lg" variant="dark" />
             </div>
             <p className="text-xs text-[#A39D91] leading-relaxed">
-              Product Management & Growth Trainee with a focus on data-informed decision-making, user onboarding funnels, and autonomous AI systems.
+              Product Management &amp; Growth professional with a focus on data-informed decision-making, user onboarding funnels, and autonomous AI systems.
             </p>
             <div className="flex items-center gap-2 text-xs text-[#77736B]">
               <MapPin className="w-3.5 h-3.5 text-[#B08D57]" />
@@ -48,18 +48,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </button>
               </li>
               <li>
-                <button onClick={() => { onNavigate('/skills'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
-                  Skills & Capabilities
+                <button onClick={() => { onNavigate('/projects'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
+                  Work &amp; Case Studies
+                </button>
+              </li>
+              <li>
+                <button onClick={() => { onNavigate('/about'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
+                  About &amp; How I Think
                 </button>
               </li>
               <li>
                 <button onClick={() => { onNavigate('/experience'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
-                  Experience & Timeline
+                  Experience &amp; Timeline
                 </button>
               </li>
               <li>
-                <button onClick={() => { onNavigate('/projects'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
-                  Featured Case Studies
+                <button onClick={() => { onNavigate('/skills'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
+                  Skills &amp; Capabilities
                 </button>
               </li>
             </ul>
@@ -71,23 +76,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button onClick={() => { onNavigate('/projects/godrej-funnel-optimization'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
-                  Godrej Properties (CPL ↓ 66%)
+                <button onClick={() => { onNavigate('/projects/zepto-aov-growth-second-trip'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
+                  Zepto AOV (Market Comparison)
                 </button>
               </li>
               <li>
-                <button onClick={() => { onNavigate('/projects/pulsereel-ai-moderation'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
-                  PulseReel Content AI
+                <button onClick={() => { onNavigate('/projects/cars24-customer-led-premises-verification'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
+                  Cars24 Premises Verification
                 </button>
               </li>
               <li>
-                <button onClick={() => { onNavigate('/projects/naukri-find-my-job'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
-                  Naukri Find My Job Matchmaker
+                <button onClick={() => { onNavigate('/projects/ola-daily-commute-pass-strategy'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
+                  Ola Daily Commute Strategy
                 </button>
               </li>
               <li>
-                <button onClick={() => { onNavigate('/projects/tatacliq-luxury-crm-retention'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
-                  Tata CLiQ Luxury Retention
+                <button onClick={() => { onNavigate('/projects/zomato-discovery-to-delivery-funnel'); window.scrollTo({top:0, behavior:'smooth'}); }} className="text-[#EFE9DC] hover:text-[#B08D57] transition-colors">
+                  Zomato Funnel &amp; WTC
                 </button>
               </li>
             </ul>
@@ -135,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             © {new Date().getFullYear()} {profile?.name || 'Raj Pandya'}. Built for Product Leadership.
           </p>
           <div className="flex items-center gap-4">
-            <span className="text-[11px] text-[#77736B]">{location}</span>
+            <span className="text-[11px] text-[#77736B]">{profile?.lastUpdatedLabel || 'Updated November 2026'} · {location}</span>
             <button
               onClick={() => onNavigate('/admin')}
               className="text-[#3A3F3C] hover:text-[#B08D57] transition-colors p-1 rounded-sm focus:outline-none"

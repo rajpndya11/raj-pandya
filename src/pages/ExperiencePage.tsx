@@ -201,8 +201,8 @@ export const ExperiencePage: React.FC<ExperiencePageProps> = ({ onNavigate }) =>
                     </ul>
                   </div>
 
-                  {/* View Full Case Study CTA Button (FOR ALL EXPERIENCES) */}
-                  {exp.caseStudySlug && (
+                  {/* View Full Case Study CTA Button (only when linked project exists) */}
+                  {linkedProject && (
                     <div className="pt-4 border-t border-[#DED8CC] flex justify-end">
                       <button
                         onClick={() => onNavigate(`/projects/${exp.caseStudySlug}`)}

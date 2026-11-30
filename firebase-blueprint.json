@@ -27,7 +27,15 @@
         },
         "category": {
           "type": "string",
-          "description": "Domain category: Core PM, Growth & Optimization, AI Products, 0 to 1"
+          "description": "Domain category"
+        },
+        "projectType": {
+          "type": "string",
+          "description": "Portfolio taxonomy: Product Analysis, Category or Market Comparison, Product Improvement Case Study, Problem to Solution Design"
+        },
+        "researchBasis": {
+          "type": "string",
+          "description": "Evidence basis note (e.g. primary survey, public benchmarks, or unvalidated PRD hypotheses)"
         },
         "role": {
           "type": "string",
@@ -132,7 +140,15 @@
         },
         "bio": {
           "type": "string",
-          "description": "About me biography"
+          "description": "Hero supporting summary"
+        },
+        "proofPoints": {
+          "type": "array",
+          "description": "Hero proof strip metrics bullets"
+        },
+        "lastUpdatedLabel": {
+          "type": "string",
+          "description": "Living portfolio update stamp (e.g. Updated November 2026)"
         },
         "quote": {
           "type": "string",

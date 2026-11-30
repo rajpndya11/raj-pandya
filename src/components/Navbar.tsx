@@ -62,9 +62,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, onOpenC
 
   const navItems = [
     { label: 'Home', path: '/' },
-    { label: 'Skills', path: '/skills' },
+    { label: 'Work', path: '/projects' },
+    { label: 'About', path: '/about' },
     { label: 'Experience', path: '/experience' },
-    { label: 'Projects', path: '/projects' },
+    { label: 'Skills', path: '/skills' },
   ];
 
   const handleNavClick = (path: string) => {
@@ -99,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate, onOpenC
                 <button
                   key={item.path}
                   onClick={() => handleNavClick(item.path)}
-                  className={`relative py-2 text-sm tracking-wider uppercase font-medium transition-colors cursor-pointer ${
+                  className={`relative py-2 text-sm tracking-wider uppercase font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     active ? 'text-[#171A18] font-semibold' : 'text-[#77736B] hover:text-[#171A18]'
                   }`}
                 >

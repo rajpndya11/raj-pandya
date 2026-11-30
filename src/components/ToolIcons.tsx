@@ -109,6 +109,36 @@ export const ToolIcon: React.FC<ToolIconProps> = ({ name, className = "w-5 h-5" 
           <path d="M9 8c0 2 2 3 3 5 1-2 3-3 3-5a3 3 0 0 0-6 0z" fill="#FFFFFF"/>
         </svg>
       );
+    case 'miro':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="5" fill="#FFD02F"/>
+          <path d="M16.6 5.5h-2.4l2.1 4.2-4.2-4.2H9.7l2.1 4.8-4.2-4.8H5.2l2.3 5.5L5.2 18.5h2.4l3.5-7.2-1.1 7.2h2.4l3.5-7.8-1 7.8h2.4l1.7-13z" fill="#050038"/>
+        </svg>
+      );
+    case 'ms excel':
+    case 'excel':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="3" fill="#1D6F42"/>
+          <path d="M8.5 8l3.5 4.2L15.5 8h2.2l-4.4 5.2 4.6 5.5h-2.3L12 14.3 8.4 18.7H6.1l4.6-5.5L6.3 8h2.2z" fill="#FFFFFF"/>
+        </svg>
+      );
+    case 'cursor':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="5" fill="#171A18"/>
+          <path d="M12 4l7 4v8l-7 4-7-4V8l7-4z" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round"/>
+          <path d="M12 4v8l7-4M12 12l-7-4M12 12v8" stroke="#B08D57" strokeWidth="1.4" strokeLinejoin="round"/>
+        </svg>
+      );
+    case 'replit':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="5" fill="#0F1524"/>
+          <path d="M6 5.5A1.5 1.5 0 0 1 7.5 4h4A1.5 1.5 0 0 1 13 5.5V9H6V5.5zM13 9h4.5A1.5 1.5 0 0 1 19 10.5v3a1.5 1.5 0 0 1-1.5 1.5H13V9zM6 15h7v3.5A1.5 1.5 0 0 1 11.5 20h-4A1.5 1.5 0 0 1 6 18.5V15z" fill="#F26207"/>
+        </svg>
+      );
     default:
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
